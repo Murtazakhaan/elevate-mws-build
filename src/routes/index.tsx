@@ -24,7 +24,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "MWS Technical Services Co. — Dubai Maintenance & Technical Solutions" },
-      { name: "description", content: "Professional technical maintenance services in Dubai. Electrical, plumbing, AC, painting, home & office maintenance — backed by 24/7 support and licensed technicians." },
+      { name: "description", content: "Professional technical maintenance services in Dubai. Electrical, plumbing, AC, painting, home & office maintenance — 24/7 available, backed by licensed technicians." },
       { property: "og:title", content: "MWS Technical Services Co. — Dubai" },
       { property: "og:description", content: "Reliable, professional, affordable technical services across Dubai." },
     ],
@@ -187,7 +187,7 @@ function Index() {
               ))}
             </nav>
             <div className="flex items-center gap-2">
-              <a href="tel:+971500000000" className="hidden md:inline-flex items-center gap-2 rounded-full border border-border bg-background/70 px-4 py-2 text-sm font-semibold text-foreground hover:bg-secondary transition-colors">
+              <a href="tel:+971507402053" className="hidden md:inline-flex items-center gap-2 rounded-full border border-border bg-background/70 px-4 py-2 text-sm font-semibold text-foreground hover:bg-secondary transition-colors">
                 <Phone className="h-4 w-4 text-primary" /> Call Now
               </a>
               <button onClick={() => setQuoteOpen(true)} className="hidden md:inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-primary-foreground shadow-soft hover:shadow-elegant transition-all" style={{ background: "var(--gradient-primary)" }}>
@@ -205,7 +205,7 @@ function Index() {
                   <button key={n.id} onClick={() => scrollTo(n.id)} className="text-left px-2 py-3 text-sm font-medium hover:text-primary">{n.label}</button>
                 ))}
                 <div className="flex gap-2 pt-2">
-                  <a href="tel:+971500000000" className="flex-1 inline-flex items-center justify-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-semibold"><Phone className="h-4 w-4 text-primary" /> Call</a>
+                  <a href="tel:+971507402053" className="flex-1 inline-flex items-center justify-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-semibold"><Phone className="h-4 w-4 text-primary" /> Call</a>
                   <button onClick={() => { setQuoteOpen(true); setOpen(false); }} className="flex-1 inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-primary-foreground" style={{ background: "var(--gradient-primary)" }}>Quote</button>
                 </div>
               </div>
@@ -235,7 +235,7 @@ function Index() {
               <button onClick={() => setQuoteOpen(true)} className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-primary shadow-elegant hover:shadow-glow transition-all">
                 Request a Free Quote <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </button>
-              <a href="tel:+971500000000" className="inline-flex items-center gap-2 rounded-full glass-dark px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/15 transition-colors">
+              <a href="tel:+971507402053" className="inline-flex items-center gap-2 rounded-full glass-dark px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/15 transition-colors">
                 <Phone className="h-4 w-4" /> Call Now
               </a>
             </div>
@@ -464,7 +464,7 @@ function Index() {
               <button onClick={() => setQuoteOpen(true)} className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-primary shadow-elegant hover:shadow-glow transition-all">
                 Request a Free Quote <ArrowRight className="h-4 w-4" />
               </button>
-              <a href="tel:+971500000000" className="inline-flex items-center gap-2 rounded-full glass-dark px-7 py-3.5 text-sm font-semibold text-white hover:bg-white/15">
+              <a href="tel:+971507402053" className="inline-flex items-center gap-2 rounded-full glass-dark px-7 py-3.5 text-sm font-semibold text-white hover:bg-white/15">
                 <Phone className="h-4 w-4" /> Call Now
               </a>
             </div>
@@ -479,16 +479,16 @@ function Index() {
             <Reveal>
               <span className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">Contact</span>
               <h2 className="mt-3 font-display font-extrabold text-3xl md:text-4xl text-ink">Talk to our team.</h2>
-              <p className="mt-3 text-muted-foreground">We respond to every enquiry within an hour during business hours, and we're on call 24/7 for emergencies.</p>
+              <p className="mt-3 text-muted-foreground">We're available 24/7 for any technical service or emergency across Dubai. Reach us by phone, WhatsApp or email anytime.</p>
             </Reveal>
             <Reveal delay={100}>
               <ul className="space-y-4">
                 {[
-                  { icon: Phone, label: "Phone", value: "+971 50 000 0000", href: "tel:+971500000000" },
-                  { icon: MessageCircle, label: "WhatsApp", value: "+971 50 000 0000", href: "https://wa.me/971500000000" },
-                  { icon: Mail, label: "Email", value: "info@mwstechnical.ae", href: "mailto:info@mwstechnical.ae" },
+                  { icon: Phone, label: "Phone", value: "+971 50 740 2053", href: "tel:+971507402053" },
+                  { icon: MessageCircle, label: "WhatsApp", value: "+971 50 494 5901", href: "https://wa.me/971504945901" },
+                  { icon: Mail, label: "Email", value: "mwstechnicalservicesco@gmail.com", href: "mailto:mwstechnicalservicesco@gmail.com" },
                   { icon: MapPin, label: "Location", value: "Dubai, United Arab Emirates" },
-                  { icon: Clock, label: "Business Hours", value: "Sat – Thu: 8:00 – 20:00 · 24/7 emergencies" },
+                  { icon: Clock, label: "Business Hours", value: "24/7 Available · Service around the clock" },
                 ].map(i => (
                   <li key={i.label} className="flex items-start gap-4 p-4 rounded-2xl bg-card border border-border hover-lift">
                     <div className="rounded-xl p-2.5 text-primary-foreground shrink-0" style={{ background: "var(--gradient-primary)" }}>
@@ -570,10 +570,10 @@ function Index() {
       </footer>
 
       {/* FLOATING BUTTONS */}
-      <a href="https://wa.me/971500000000" target="_blank" rel="noreferrer" aria-label="WhatsApp" className="fixed bottom-5 right-5 z-40 grid place-items-center h-14 w-14 rounded-full bg-[#25D366] text-white shadow-elegant hover:scale-110 transition-transform animate-pulse-ring">
+      <a href="https://wa.me/971504945901" target="_blank" rel="noreferrer" aria-label="WhatsApp" className="fixed bottom-5 right-5 z-40 grid place-items-center h-14 w-14 rounded-full bg-[#25D366] text-white shadow-elegant hover:scale-110 transition-transform animate-pulse-ring">
         <MessageCircle className="h-6 w-6" />
       </a>
-      <a href="tel:+971500000000" aria-label="Call" className="fixed bottom-5 left-5 z-40 grid place-items-center h-14 w-14 rounded-full text-white shadow-elegant hover:scale-110 transition-transform" style={{ background: "var(--gradient-primary)" }}>
+      <a href="tel:+971507402053" aria-label="Call" className="fixed bottom-5 left-5 z-40 grid place-items-center h-14 w-14 rounded-full text-white shadow-elegant hover:scale-110 transition-transform" style={{ background: "var(--gradient-primary)" }}>
         <Phone className="h-6 w-6" />
       </a>
       {showTop && (
