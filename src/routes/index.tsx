@@ -2,8 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import {
   Zap, Droplets, Wind, AirVent, Paintbrush, Lightbulb, Cable, Home, Building2, Wrench,
-  Phone, MessageCircle, Mail, MapPin, Clock, ArrowRight, CheckCircle2, Star, ShieldCheck,
+  Phone, MessageCircle, Mail, MapPin, Clock, ArrowRight, CheckCircle2, ShieldCheck,
   Users, Award, Timer, ChevronUp, Menu, X, Sparkles, HeartHandshake, BadgeCheck, Quote,
+  CalendarDays, Activity,
 } from "lucide-react";
 
 import logo from "@/assets/mws-logo.asset.json";
@@ -16,9 +17,6 @@ import svcCableTray from "@/assets/svc-cabletray.jpg";
 import svcDucting from "@/assets/svc-ducting.jpg";
 import svcHome from "@/assets/svc-home.jpg";
 import svcOffice from "@/assets/svc-office.jpg";
-import t1 from "@/assets/test-1.jpg";
-import t2 from "@/assets/test-2.jpg";
-import t3 from "@/assets/test-3.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -57,15 +55,56 @@ const SERVICES = [
 ];
 
 const PROJECTS = [
-  { img: svcElectrical, tag: "Electrical", title: "Commercial DB Upgrade", area: "Business Bay" },
-  { img: svcPlumbing, tag: "Plumbing", title: "Bathroom Re-pipe", area: "Jumeirah Villa" },
-  { img: svcAc, tag: "AC", title: "Split AC Replacement", area: "Dubai Marina" },
-  { img: svcPainting, tag: "Painting", title: "Full Apartment Refinish", area: "Downtown Dubai" },
-  { img: svcCableTray, tag: "Electrical", title: "Cable Tray Installation", area: "DIP Warehouse" },
-  { img: svcDucting, tag: "AC", title: "Office Ducting", area: "JLT Tower" },
-  { img: svcOffice, tag: "Commercial", title: "Office Fit-out Maintenance", area: "DIFC" },
-  { img: svcHome, tag: "Residential", title: "Villa Annual Contract", area: "Arabian Ranches" },
+  { img: svcElectrical, tag: "Electrical", title: "Electrical systems", area: "Service showcase" },
+  { img: svcPlumbing, tag: "Plumbing", title: "Plumbing maintenance", area: "Service showcase" },
+  { img: svcAc, tag: "AC", title: "Air-conditioning maintenance", area: "Service showcase" },
+  { img: svcPainting, tag: "Painting", title: "Painting & finishing", area: "Service showcase" },
+  { img: svcCableTray, tag: "Electrical", title: "Cable-tray systems", area: "Service showcase" },
+  { img: svcDucting, tag: "AC", title: "Air-conditioning ductwork", area: "Service showcase" },
+  { img: svcOffice, tag: "Commercial", title: "Commercial maintenance", area: "Service showcase" },
+  { img: svcHome, tag: "Residential", title: "Residential maintenance", area: "Service showcase" },
 ];
+
+const TIMELINE = [
+  {
+    year: "2024",
+    title: "Documented company journey begins",
+    detail: "The timeline documented here starts in 2024; this is not a confirmed company founding date.",
+    label: "Documented timeline",
+  },
+  {
+    year: "2025",
+    title: "2025 timeline entry",
+    detail: "Sample placeholder — add a verified company milestone or project highlight.",
+    label: "Sample content",
+  },
+  {
+    year: "2026",
+    title: "Current active year",
+    detail: "Specific ongoing projects and recent company activities are awaiting verified details.",
+    label: "Current year",
+  },
+];
+
+const PROJECT_HIGHLIGHTS = [
+  {
+    year: "2024",
+    title: "2024 project highlight",
+    detail: "Sample placeholder — add a verified project scope, location, and update.",
+  },
+  {
+    year: "2025",
+    title: "2025 project highlight",
+    detail: "Sample placeholder — add a verified project scope, location, and update.",
+  },
+  {
+    year: "2026",
+    title: "Ongoing work details pending",
+    detail: "Sample placeholder — add a current project update once its details are confirmed.",
+  },
+];
+
+const REVIEW_YEARS = ["2024", "2025", "2026"];
 
 const FILTERS = ["All", "Electrical", "Plumbing", "AC", "Painting", "Commercial", "Residential"];
 
@@ -83,7 +122,7 @@ const WHY = [
 const STATS = [
   { value: 1200, suffix: "+", label: "Projects Completed" },
   { value: 850, suffix: "+", label: "Happy Clients" },
-  { value: 12, suffix: "+", label: "Years Experience" },
+  { value: 3, suffix: "", label: "Years Shown in Timeline" },
   { value: 45, suffix: "+", label: "Professional Staff" },
   { value: 9, suffix: "", label: "Service Locations" },
 ];
@@ -93,12 +132,6 @@ const PROCESS = [
   { icon: MapPin, title: "Site Inspection", desc: "We visit, assess, and understand the scope." },
   { icon: Mail, title: "Quotation", desc: "Transparent fixed-price quote within 24 hours." },
   { icon: CheckCircle2, title: "Work Completion", desc: "Clean execution, tested handover, warranty." },
-];
-
-const TESTIMONIALS = [
-  { name: "Ahmed Al Marri", role: "Property Manager, Business Bay", img: t1, text: "MWS has handled our building maintenance for three years now. Always punctual, always professional. They've become an extension of our team." },
-  { name: "Priya Nair", role: "Homeowner, Dubai Marina", img: t2, text: "From a leaking pipe at midnight to a full apartment repaint — MWS handled everything calmly and beautifully. Highly recommended." },
-  { name: "James O'Connor", role: "Office Manager, DIFC", img: t3, text: "Reliable, neat, and seriously skilled. Their electricians fixed an issue three other companies couldn't. Worth every dirham." },
 ];
 
 function useCounter(target: number, start: boolean, duration = 1600) {
@@ -259,8 +292,8 @@ function Index() {
                     <Award className="h-6 w-6 text-white" />
                   </div>
                   <div>
-                    <div className="font-display font-bold text-2xl text-ink">12+ Years</div>
-                    <div className="text-xs text-muted-foreground">Of trusted service</div>
+                    <div className="font-display font-bold text-2xl text-ink">2024</div>
+                    <div className="text-xs text-muted-foreground">Documented timeline begins</div>
                   </div>
                 </div>
               </div>
@@ -292,6 +325,61 @@ function Index() {
               </div>
             </div>
           </Reveal>
+        </div>
+      </section>
+
+      {/* COMPANY TIMELINE */}
+      <section id="history" className="section-pad bg-surface">
+        <div className="mx-auto max-w-7xl px-4 md:px-6">
+          <Reveal className="mx-auto max-w-2xl text-center">
+            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">Company Timeline</span>
+            <h2 className="mt-3 font-display font-extrabold text-3xl md:text-5xl text-ink">Our journey, documented year by year.</h2>
+            <p className="mt-4 text-muted-foreground">2024 marks the beginning of the timeline shown here, not a confirmed company founding date. Unverified milestones are clearly marked.</p>
+          </Reveal>
+          <div className="mt-12 grid gap-5 md:grid-cols-3">
+            {TIMELINE.map((item) => (
+              <article key={item.year} className="rounded-3xl border border-border bg-card p-6 shadow-soft hover-lift">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="font-display text-3xl font-extrabold text-primary">{item.year}</span>
+                  <CalendarDays className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+                </div>
+                <div className="mt-5 inline-flex rounded-full bg-secondary px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-secondary-foreground">{item.label}</div>
+                <h3 className="mt-4 font-display text-lg font-bold text-ink">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.detail}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CURRENT ACTIVITY */}
+      <section id="current-activity" className="section-pad bg-background">
+        <div className="mx-auto max-w-7xl px-4 md:px-6">
+          <Reveal className="mx-auto max-w-2xl text-center">
+            <span className="inline-flex items-center gap-2 rounded-full bg-secondary px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+              <span className="h-2 w-2 rounded-full bg-primary" /> Current Activity · 2026
+            </span>
+            <h2 className="mt-4 font-display font-extrabold text-3xl md:text-5xl text-ink">Work in progress, shared accurately.</h2>
+            <p className="mt-4 text-muted-foreground">2026 is the current active year. We’re holding project and activity details here until verified information is available.</p>
+          </Reveal>
+          <div className="mx-auto mt-10 grid max-w-4xl gap-5 sm:grid-cols-2">
+            <article className="rounded-3xl border border-border bg-card p-6 shadow-soft">
+              <div className="grid h-12 w-12 place-items-center rounded-2xl text-primary-foreground" style={{ background: "var(--gradient-primary)" }}>
+                <Activity className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <h3 className="mt-5 font-display text-lg font-bold text-ink">Ongoing work</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Verified project information is pending. Add current project details here once confirmed.</p>
+              <span className="mt-5 inline-flex rounded-full bg-secondary px-3 py-1 text-xs font-semibold text-secondary-foreground">Details awaiting verification</span>
+            </article>
+            <article className="rounded-3xl border border-border bg-card p-6 shadow-soft">
+              <div className="grid h-12 w-12 place-items-center rounded-2xl text-primary-foreground" style={{ background: "var(--gradient-primary)" }}>
+                <CalendarDays className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <h3 className="mt-5 font-display text-lg font-bold text-ink">Recent company activities</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Recent updates are not listed until their details and dates are confirmed.</p>
+              <span className="mt-5 inline-flex rounded-full bg-secondary px-3 py-1 text-xs font-semibold text-secondary-foreground">Verified update pending</span>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -350,8 +438,26 @@ function Index() {
           <Reveal className="text-center max-w-2xl mx-auto">
             <span className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">Our Projects</span>
             <h2 className="mt-3 font-display font-extrabold text-3xl md:text-5xl text-ink">A selection of recent work.</h2>
-            <p className="mt-4 text-muted-foreground">Browse a snapshot of jobs we've completed across residential and commercial properties in Dubai.</p>
+            <p className="mt-4 text-muted-foreground">Explore our existing service imagery. Project-specific dates and details are listed separately only when confirmed.</p>
           </Reveal>
+          <div className="mt-10">
+            <div className="mb-5 text-center">
+              <h3 className="font-display text-xl font-bold text-ink">Dated project highlights</h3>
+              <p className="mt-2 text-sm text-muted-foreground">Sample placeholders below; replace with verified project information before presenting them as company history.</p>
+            </div>
+            <div className="grid gap-4 md:grid-cols-3">
+              {PROJECT_HIGHLIGHTS.map((highlight) => (
+                <article key={highlight.year} className="rounded-2xl border border-border bg-card p-5 shadow-soft">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="font-display text-2xl font-extrabold text-primary">{highlight.year}</span>
+                    <span className="rounded-full bg-secondary px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-secondary-foreground">Sample</span>
+                  </div>
+                  <h4 className="mt-4 font-display font-bold text-ink">{highlight.title}</h4>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{highlight.detail}</p>
+                </article>
+              ))}
+            </div>
+          </div>
           <div className="mt-8 flex flex-wrap justify-center gap-2">
             {FILTERS.map(f => (
               <button key={f} onClick={() => setFilter(f)} className={`rounded-full px-4 py-2 text-sm font-semibold transition-all ${filter === f ? "text-primary-foreground shadow-soft" : "border border-border text-foreground hover:bg-secondary"}`} style={filter === f ? { background: "var(--gradient-primary)" } : undefined}>
@@ -426,23 +532,24 @@ function Index() {
       <section id="testimonials" className="section-pad bg-surface">
         <div className="mx-auto max-w-7xl px-4 md:px-6">
           <Reveal className="text-center max-w-2xl mx-auto">
-            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">Testimonials</span>
-            <h2 className="mt-3 font-display font-extrabold text-3xl md:text-5xl text-ink">What our clients say.</h2>
+            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">Customer Reviews</span>
+            <h2 className="mt-3 font-display font-extrabold text-3xl md:text-5xl text-ink">Verified feedback belongs here.</h2>
+            <p className="mt-4 text-muted-foreground">These are sample placeholders, not real testimonials. Customer identities, quotes, and dates await verification.</p>
           </Reveal>
           <div className="mt-12 grid md:grid-cols-3 gap-6">
-            {TESTIMONIALS.map((t, i) => (
-              <Reveal key={t.name} delay={i * 100}>
+            {REVIEW_YEARS.map((year, i) => (
+              <Reveal key={year} delay={i * 100}>
                 <figure className="h-full rounded-3xl bg-card border border-border p-7 shadow-soft relative hover-lift">
                   <Quote className="absolute top-5 right-5 h-8 w-8 text-primary/15" />
-                  <div className="flex gap-0.5 text-primary">
-                    {Array.from({ length: 5 }).map((_, k) => <Star key={k} className="h-4 w-4 fill-current" />)}
-                  </div>
-                  <blockquote className="mt-4 text-foreground/90 leading-relaxed">"{t.text}"</blockquote>
+                  <span className="inline-flex rounded-full bg-secondary px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-secondary-foreground">Sample content</span>
+                  <blockquote className="mt-5 text-foreground/90 leading-relaxed">A verified customer quote will appear here. This placeholder is not a real review.</blockquote>
                   <figcaption className="mt-6 flex items-center gap-3">
-                    <img src={t.img} alt={t.name} loading="lazy" width={48} height={48} className="h-12 w-12 rounded-full object-cover ring-2 ring-primary/20" />
+                    <div className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-secondary text-primary" aria-hidden="true">
+                      <Users className="h-5 w-5" />
+                    </div>
                     <div>
-                      <div className="font-display font-bold text-ink">{t.name}</div>
-                      <div className="text-xs text-muted-foreground">{t.role}</div>
+                      <div className="font-display font-bold text-ink">Customer identity pending verification</div>
+                      <div className="mt-1 text-xs text-muted-foreground">Sample date: {year} · verify before publishing</div>
                     </div>
                   </figcaption>
                 </figure>
