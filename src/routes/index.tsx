@@ -485,7 +485,8 @@ function Index() {
               <ul className="space-y-4">
                 {[
                   { icon: Phone, label: "Phone", value: "+971 50 740 2053", href: "tel:+971507402053" },
-                  { icon: MessageCircle, label: "WhatsApp", value: "+971 50 494 5901", href: "https://wa.me/971504945901" },
+                  { icon: Phone, label: "Landline", value: "04 578 6906", href: "tel:+97145786906" },
+                  { icon: MessageCircle, label: "WhatsApp", value: "+971 56 572 5306", href: "https://wa.me/971565725306" },
                   { icon: Mail, label: "Email", value: "mwstechnicalservicesco@gmail.com", href: "mailto:mwstechnicalservicesco@gmail.com" },
                   { icon: MapPin, label: "Location", value: "Dubai, United Arab Emirates" },
                   { icon: Clock, label: "Business Hours", value: "24/7 Available · Service around the clock" },
@@ -570,7 +571,7 @@ function Index() {
       </footer>
 
       {/* FLOATING BUTTONS */}
-      <a href="https://wa.me/971504945901" target="_blank" rel="noreferrer" aria-label="WhatsApp" className="fixed bottom-5 right-5 z-40 grid place-items-center h-14 w-14 rounded-full bg-[#25D366] text-white shadow-elegant hover:scale-110 transition-transform animate-pulse-ring">
+      <a href="https://wa.me/971565725306" target="_blank" rel="noreferrer" aria-label="WhatsApp" className="fixed bottom-5 right-5 z-40 grid place-items-center h-14 w-14 rounded-full bg-[#25D366] text-white shadow-elegant hover:scale-110 transition-transform animate-pulse-ring">
         <MessageCircle className="h-6 w-6" />
       </a>
       <a href="tel:+971507402053" aria-label="Call" className="fixed bottom-5 left-5 z-40 grid place-items-center h-14 w-14 rounded-full text-white shadow-elegant hover:scale-110 transition-transform" style={{ background: "var(--gradient-primary)" }}>
